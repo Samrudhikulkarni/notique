@@ -77,7 +77,8 @@ function render(){
   g("prog").innerHTML = '<span><b>'+done+'</b> of '+live+' notes completed</span><div class="bar"><i style="width:'+pct+'%"></i></div><span>'+pct+'%</span>';
   var inProg = tasks.filter(function(t){ return t.status === "progress"; }).length;
   var dueToday = tasks.filter(function(t){ return t.due === iso(0) && t.status !== "done" && t.status !== "cancel"; }).length;
-  g("sub").textContent = inProg + " in progress · " + dueToday + " due today";
+  var overdue = tasks.filter(function(t){ return t.due && t.due < iso(0) && t.status !== "done" && t.status !== "cancel"; }).length;
+g("sub").textContent = inProg + " in progress · " + dueToday + " due today" + (overdue ? " · " + overdue + " overdue" : "");
 
   g("viewBoard").classList.toggle("hide", view === "cal");
   g("viewCal").classList.toggle("hide", view !== "cal");
@@ -95,6 +96,11 @@ function render(){
   });
 }
 
+function updateThemeIcon(theme){
+  var icon = document.querySelector("#theme i");
+  icon.className = "bi " + (theme === "dark" ? "bi-moon-stars-fill" : "bi-sun-fill");
+}
+
 function remindToast(){
   var due = tasks.filter(function(t){ return t.remind && (t.status === "todo" || t.status === "progress") && t.due && t.due <= iso(1); });
   if (!due.length) return;
@@ -110,6 +116,7 @@ Promise.all([window.sidebarReady, window.headerReady]).then(function(){
   document.getElementById("hello").textContent = (hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening") + ", " + first + " 👋";
   document.getElementById("who").textContent = user.name;
   // document.getElementById("avatar").textContent = first.charAt(0).toUpperCase();
+  updateThemeIcon(document.documentElement.getAttribute("data-bs-theme"));
 
   return getNotes().then(function(loadedTasks){
     tasks = loadedTasks;
@@ -122,6 +129,7 @@ Promise.all([window.sidebarReady, window.headerReady]).then(function(){
     document.getElementById("theme").onclick = function(){
       var t = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-bs-theme", t); set("sb_theme", t);
+      updateThemeIcon(t);
     };
 
     board.addEventListener("change", function(e){

@@ -28,7 +28,12 @@
 
 .note>.d-flex:last-child {
     position: relative;
-    z-index: 2
+    z-index: 2;
+    flex-wrap: wrap
+}
+
+.lane .note .form-select {
+    flex: 1 0 110px
 }
 
 /* level 1: edges start to warm up */

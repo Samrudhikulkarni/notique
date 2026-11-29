@@ -32,7 +32,7 @@ function cardHTML(t){
     + (t.pin ? '<span class="note-pin" role="img" aria-label="Pinned"></span>' : '')
     + '<h5 class="mb-1">'+esc(t.title)+'</h5>'
     + '<p class="note-desc small mb-1">'+esc(desc)+'</p>'
-    + (desc.length > 90 ? '<button type="button" class="note-more" data-more="'+id+'" aria-label="Read full note">…more</button>' : '')
+    + (desc.length > 90 ? '<button type="button" class="note-more" data-more="'+id+'" aria-label="Read full note">…Read more</button>' : '')
     + '<div class="meta d-flex flex-wrap gap-1 my-2">'
     + t.tags.map(function(x){ return '<span class="badge rounded-pill text-bg-'+TAGCLS[x]+'">'+x+'</span>'; }).join("")
     + (stamp ? '<span class="age-stamp">'+stamp+'</span>' : '')
